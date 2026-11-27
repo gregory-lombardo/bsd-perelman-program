@@ -1,0 +1,25 @@
+# Resultats L - 389a1, p=11 - CORRIGES 27 nov 2026
+# Methode : comptage de points exact a chaque premier p <= 14000,
+# serie L(E_D,1) = 2 * sum a_n/n * exp(-2 pi n / sqrt(N_D)) (w=+1),
+# controle d'independance en t (1.0 vs 1.25). Script : verif_389a1_tordues.py
+# Controle : L(E,1) pour 389a1 = 0 a 1e-16. APPROXIMATIONS, pas preuve.
+# A confirmer avec PARI / Sage exact.
+
+# Rejetes (w=-1 => L=0 force) : D=-7, -19, -35   [(D/389)=+1]
+
+# Tordues avec w=+1 (D<0 et (D/389)=-1) :
+# D=-8  : L ~ 2.114   (valeur precedente 2.79 etait FAUSSE)
+# D=-39 : L ~ 1.033   (valeur precedente 1.26 etait FAUSSE)
+# D=-43 : L ~ 10.825
+# D=-83 : L ~ 0.869
+
+# Tordues de D=-39 = (-3)*13 (caractere de genre) :
+# D=-3  : L ~ 4.19  (w=+1)
+# D=13  : L ~ 5.52  (w=+1)
+
+# Conclusion partielle :
+# Seul D=-39 admet un caractere de genre non trivial avec 11 decompose.
+# L(E,ad0(g),1) = L(E_-39,1) L(E_-3,1) L(E_13,1) ~ 1.033 * 4.19 * 5.52 != 0
+# (numerique). D=-8, -43, -83 : pas de caractere de genre, exclus de ce test.
+# Prochaines etapes : confirmation exacte (PARI/Sage), verification des
+# hypotheses de Darmon-Rotger / Castella-Hsieh pour g de niveau 39.
