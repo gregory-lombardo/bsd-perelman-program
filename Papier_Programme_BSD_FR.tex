@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,geometry,hyperref}
+\geometry{margin=2.5cm}
+\title{Du flot de Ricci avec chirurgie aux syst\`emes d'Euler de rang sup\'erieur :\\ un programme de type Perelman pour BSD en rang 2}
+\author{Gregory Lombardo\\ Note de programme de recherche --- 27 novembre 2026}
+\date{27 novembre 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cette note ne contient aucune preuve de la conjecture de Birch et Swinnerton-Dyer (BSD).
+Elle propose un programme de recherche : appliquer la strat\'egie de Perelman,
+qui a prouv\'e la conjecture de g\'eom\'etrisation, plus forte que Poincar\'e,
+\`a BSD en rang 2. Le coeur du programme est un dictionnaire entre le flot de Ricci
+avec chirurgie et la th\'eorie d'Iwasawa, et l'identification du cha\^inon manquant :
+un syst\`eme d'Euler de rang 2 non nul, dont le candidat g\'eom\'etrique actuel est
+la classe de Kato g\'en\'eralis\'ee de Darmon--Rotger. Le cas test est la courbe
+$389a1 : y^2+y = x^3+x^2-2x$, de rang 2, la plus petite de conducteur minimal en rang 2.
+\end{abstract}
+
+\section{Introduction : la m\'ethode Perelman}
+Perelman n'a pas attaqu\'e Poincar\'e de face. Il a prouv\'e la conjecture de
+g\'eom\'etrisation de Thurston, qui classifie toutes les vari\'et\'es ferm\'ees en
+dimension 3. Poincar\'e en d\'ecoule comme corollaire. Son outil \'etait le flot de
+Ricci, une EDP de g\'eom\'etrie diff\'erentielle, contr\^ol\'e par une fonctionnelle
+d'entropie monotone $\mathcal{W}$, avec chirurgie aux singularit\'es de type col.
+
+Le\c{c}on : ne pas attaquer l'objet fixe, mais le faire couler, contr\^oler le flot
+par une quantit\'e monotone, couper la singularit\'e, continuer.
+
+\section{BSD : ce qui est prouv\'e, ce qui est ouvert}
+Pour $E/\mathbf{Q}$ courbe elliptique, BSD pr\'edit :
+$\mathrm{rang}\, E(\mathbf{Q}) = \mathrm{ord}_{s=1} L(E,s)$,
+et une formule du terme principal avec r\'egulateur, p\'eriode, produit de Tamagawa,
+groupe de Tate--Shafarevich $\Sha$.
+
+Th\'eor\`eme (Gross--Zagier, Kolyvagin) : si le rang analytique est 0 ou 1,
+alors il \'egale le rang alg\'ebrique, et $\Sha$ est fini.
+Pour rang $\ge 2$, c'est ouvert. La g\'en\'eralisation large de BSD est la conjecture
+de Bloch--Kato, et sa version \'equivariante, la conjecture du nombre de Tamagawa
+\'equivariante. Si on prouve Bloch--Kato en g\'en\'eral, BSD tombe.
+
+\section{Le dictionnaire Perelman vers BSD}
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Perelman & BSD \\
+\hline
+Vari\'et\'e ferm\'ee 3D & Courbe elliptique $E$, motif $h^1(E)$ \\
+Flot de Ricci, temps $t$ & Tour cyclotomique, param\`etre $T$ $p$-adique \\
+M\'etrique $g(t)$ & Repr\'esentation galoisienne, groupe de Selmer \\
+Entropie $\mathcal{W}$ monotone & Invariants d'Iwasawa $\lambda,\mu$, $L$ $p$-adique \\
+Singularit\'e, col & Saut de rang, $\Sha$ non trivial \\
+Chirurgie & Classes d\'eriv\'ees de Kolyvagin \\
+G\'eom\'etrisation & Formule de Bloch--Kato \\
+Poincar\'e & BSD rang $=$ ordre d'annulation \\
+\hline
+\end{tabular}
+\end{center}
+Le dictionnaire tient comme heuristique, il casse sur trois points :
+(i) il n'y a pas d'EDP pour BSD, (ii) la chirurgie de rang 1 est vide en rang 2,
+(iii) la cat\'egorie des motifs n'est pas construite rigoureusement.
+
+\section{Le cas test : 389a1}
+$E : y^2+y = x^3+x^2-2x$, conducteur 389, torsion triviale, rang 2,
+g\'en\'erateurs $P=(0,0)$, $Q=(1,0)$. R\'egulateur $R_E \approx 0.15246$,
+p\'eriode $\Omega_E \approx 4.9804$, produit de Tamagawa $=1$,
+$\#\Sha$ conjectural $=1$, $L(E,1)=0$, $L'(E,1)=0$, $L''(E,1)\approx 1.5186$,
+donc $L''(E,1)/2 \approx 0.7593 = \Omega_E \cdot R_E$.
+V\'erification num\'erique, pas preuve. Le point de Heegner est de torsion,
+donc Kolyvagin ne donne aucune information sur la finitude de $\Sha$ en rang 2.
+
+\section{Syst\`emes d'Euler de rang 1}
+Un syst\`eme d'Euler est une famille de classes de cohomologie compatible par normes.
+Kolyvagin (points de Heegner) et Kato (\'el\'ements de Beilinson--Kato) donnent des
+syst\`emes de rang 1. La d\'eriv\'ee de Kolyvagin produit un syst\`eme de Kolyvagin
+qui borne le groupe de Selmer. Un seul vecteur suffit en rang 0 et 1.
+
+\section{Syst\`emes d'Euler de rang sup\'erieur}
+Un syst\`eme de rang $r$ vit dans $\wedge^r H^1$, pas dans $H^1$.
+Mazur et Rubin ont d\'evelopp\'e la th\'eorie des syst\`emes de Kolyvagin et de Stark
+de rang sup\'erieur. Burns et Sano l'ont \'etendue \`a des anneaux plus g\'en\'eraux,
+et Burns--Sakamoto--Sano ont prouv\'e l'existence d'une d\'eriv\'ee de Kolyvagin
+sup\'erieure canonique. La machinerie donne une borne sur le groupe de Selmer en
+termes d'un d\'eterminant $r \times r$. Pour $r=2$, ce d\'eterminant doit \^etre le
+r\'egulateur. La machine existe, le carburant explicite manque.
+
+\section{Classes de Kato g\'en\'eralis\'ees : le candidat pour le rang 2}
+Darmon et Rotger construisent des classes de Kato g\'en\'eralis\'ees
+$\kappa_p(E) \in \mathrm{Sel}(\mathbf{Q}, V_pE)$ pour $E$ de rang analytique pair
+positif, \`a partir de cycles diagonaux et de produits triples de familles de Hida.
+Ils conjecturent : $\kappa_p(E) \neq 0$ si et seulement si
+$\dim_{\mathbf{Q}_p} \mathrm{Sel}(\mathbf{Q}, V_pE) = 2$.
+C'est l'analogue en rang 2 du r\'esultat de Kolyvagin.
+Castella et Hsieh ont prouv\'e les premiers cas quand la forme auxiliaire $g$ est CM,
+fournissant une premi\`ere construction de classes de Selmer non triviales en rang 2.
+Limites : la classe n'appara\^it pas directement en cohomologie \'etale $p$-adique,
+mais comme limite $p$-adique ; la loi de r\'eciprocit\'e explicite exige
+$L(E, \mathrm{ad}^0(g), 1) \neq 0$ ; le passage \`a un syst\`eme d'Euler complet
+de rang 2, avec relations de norme en $\wedge^2$, reste ouvert.
+Pour 389a1, la t\^ache pr\'ecise est : choisir $p$ ordinaire, $p=11$ par exemple,
+choisir $g$ de poids 1 avec $L(E, \mathrm{ad}^0(g),1) \neq 0$,
+calculer $\kappa_p$ et tester sa non-annulation et sa compatibilit\'e.
+
+\section{Conjecture de travail et programme}
+Conjecture de travail : il existe une entropie arithm\'etique, li\'ee \`a la fonction
+$L$ $p$-adique et \`a $\mu=0$, qui force la singularit\'e arithm\'etique en rang 2
+\`a \^etre de type col, donc traitable par une chirurgie de rang 2.
+Programme en 4 \'etapes : (1) formaliser le dictionnaire, (2) tester $\kappa_p$
+sur 389a1, (3) construire le syst\`eme de Stark de rang 2 associ\'e,
+(4) en d\'eduire une borne sur Selmer et la finitude de $\Sha$ en rang 2.
+Tests de r\'efutation : si $\kappa_p = 0$ pour tous les $g$ admissibles sur 389a1,
+le programme tel que formul\'e est faux ; si $\mu \neq 0$ de fa\c{c}on syst\'ematique,
+l'analogie d'entropie est fausse.
+
+\section{Ce que ce papier ne prouve pas}
+Aucune preuve de BSD. Aucune construction compl\`ete d'un syst\`eme d'Euler de
+rang 2. Aucune preuve de la finitude de $\Sha$ pour 389a1. Ce texte est une note
+de programme, pas un article de r\'esultat.
+
+
+\section{Formalisation Lean : r\`egles de base et v\'erification}
+On utilise Lean 4 / Mathlib \`a trois niveaux, dans cet ordre.
+
+\textbf{Niveau 1 : r\`egles logiques de base.} On prouve en Lean les r\`egles
+propositionnelles et du premier ordre : identit\'e, modus ponens, contraposition,
+commutativit\'e de $\land$, tiers exclu classique. Ces lemmes sont v\'erifi\'es par
+le noyau Lean, sans \texttt{sorry}. C'est la base de confiance : si le fichier compile,
+les r\`egles sont correctes. Voir le fichier compagnon \texttt{BSD\_Lean\_Formalization.lean}.
+
+\textbf{Niveau 2 : formalisation des d\'efinitions.} On formalise les objets du programme
+comme d\'efinitions : courbe elliptique comme structure de Weierstrass,
+$389a1$ comme instance, rang alg\'ebrique et rang analytique comme fonctions,
+\'enonc\'e faible de BSD comme \'egalit\'e, groupe de Selmer comme type, syst\`eme
+d'Euler de rang $r$ comme type dans $\wedge^r H^1$, classe de Kato g\'en\'eralis\'ee
+comme \'el\'ement de Selmer. \`A ce stade, $L(E,s)$ et le groupe de Selmer sont pos\'es
+comme axiomes d'interface, \`a remplacer par des constructions Mathlib.
+
+\textbf{Niveau 3 : v\'erification du dictionnaire comme correspondance.}
+On v\'erifie que chaque ligne du dictionnaire est bien typ\'ee : Perelman $\to$ BSD
+n'est pas une preuve, c'est une correspondance de d\'efinitions. Le test de r\'efutation
+en Lean est : si $\kappa_p = 0$ pour tous les $g$ admissibles sur $389a1$, alors
+l'axiome de Darmon--Rotger ne peut pas \^etre instanci\'e. Aucun \texttt{sorry} ne doit
+rester dans la version finale pour les lemmes de base ; les \'enonc\'es de BSD restent
+des conjectures explicites, pas des th\'eor\`emes.
+
+\section*{Bibliographie indicative}
+Perelman, The entropy formula for the Ricci flow (2002), Ricci flow with surgery (2003).
+Gross--Zagier (1986), Kolyvagin (1989).
+Darmon--Rotger, Elliptic curves of rank two and generalized Kato classes (2016).
+Castella--Hsieh, On the nonvanishing of generalized Kato classes (2022).
+Burns--Sano, On the theory of higher rank Euler, Kolyvagin and Stark systems (2019).
+Burns--Sakamoto--Sano, ibid. II (2018). Burns--Sakamoto--Sano, ibid. II (2018). Bullach--Burns, On Euler systems and Nekovar--Selmer complexes (2025).
+Lean 4, Mathlib. Fichier compagnon : BSD\_Lean\_Formalization.lean.
+\end{document}

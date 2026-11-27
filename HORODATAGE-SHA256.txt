@@ -1,0 +1,14 @@
+HORODATAGE / TIMESTAMP - PROTECTION DU PLAN - VERSION AVEC LEAN
+Date revendiquee : 2026-11-27T12:00:00+07:00 - 27 novembre 2026
+Auteur : Gregory Lombardo
+Titre FR : Du flot de Ricci avec chirurgie aux systemes d'Euler de rang superieur : un programme de type Perelman pour BSD en rang 2
+Titre EN : From Ricci Flow with Surgery to Higher Rank Euler Systems: A Perelman-style Program for BSD in Rank 2
+
+Empreintes SHA256 :
+Papier_Programme_BSD_FR.tex : a8d24ad4f36efc0329785dda7e1ebb62178877ce44328c440b85a17cd6705860
+Program_Paper_BSD_EN.tex : 232fbee1e78861e84a24ca2785a72b2a82be42f81920ebf5102bbbd4eafd9809
+Papier_Programme_BSD_FR.pdf : f13b9f9f7320573119fdff44ed7f555dece6e056e25675d1abba1dc8e6b30021
+Program_Paper_BSD_EN.pdf : e053856a621f9c94001f4b7d93e032438465a914414f01a395bad5c3306a79b8
+BSD_Lean_Formalization.lean : 81ec4729ae9431394148303c20bcc70eef61979a06131da3b0973c98cc94f2c2
+
+Protection : Deposer ce fichier + PDF + TEX + LEAN sur HAL (hal.science) ou arXiv (math.NT) ou Zenodo (DOI + horodatage independant). Garder ce fichier SHA256. Optionnel : OpenTimestamps pour ancrage Bitcoin. Un PDF local seul ne prouve rien, seul un depot tiers horodate fait foi.

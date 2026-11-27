@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,geometry,hyperref}
+\geometry{margin=2.5cm}
+\title{From Ricci Flow with Surgery to Higher Rank Euler Systems:\\ A Perelman-style Program for BSD in Rank 2}
+\author{Gregory Lombardo\\ Research Program Note --- 27 November 2026}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This note contains no proof of the Birch and Swinnerton-Dyer conjecture (BSD).
+It proposes a research program: apply Perelman's strategy, who proved the
+geometrization conjecture, stronger than Poincare, to BSD in rank 2. The core
+is a dictionary between Ricci flow with surgery and Iwasawa theory, and the
+identification of the missing link: a non-zero rank 2 Euler system, whose current
+geometric candidate is the Darmon--Rotger generalized Kato class. The test case is
+$389a1 : y^2+y = x^3+x^2-2x$, of rank 2, the smallest conductor in rank 2.
+\end{abstract}
+
+\section{Introduction: the Perelman method}
+Perelman did not attack Poincare head-on. He proved Thurston's geometrization
+conjecture, which classifies all closed 3-manifolds. Poincare follows as a corollary.
+His tool was Ricci flow, a PDE of differential geometry, controlled by a monotone
+entropy functional $\mathcal{W}$, with surgery at neck singularities.
+Lesson: do not attack the fixed object, let it flow, control the flow by a monotone
+quantity, cut the singularity, continue.
+
+\section{BSD: what is proved, what is open}
+For $E/\mathbf{Q}$, BSD predicts $\mathrm{rank}\, E(\mathbf{Q}) = \mathrm{ord}_{s=1} L(E,s)$,
+plus a leading-term formula with regulator, period, Tamagawa product, Tate--Shafarevich group $\Sha$.
+Theorem (Gross--Zagier, Kolyvagin): if analytic rank is 0 or 1, it equals algebraic rank, and $\Sha$ is finite.
+For rank $\ge 2$ it is open. The broad generalization is the Bloch--Kato conjecture, and its equivariant version,
+the equivariant Tamagawa number conjecture. If Bloch--Kato holds in general, BSD follows.
+
+\section{The dictionary Perelman to BSD}
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Perelman & BSD \\
+\hline
+Closed 3-manifold & Elliptic curve $E$, motive $h^1(E)$ \\
+Ricci flow, time $t$ & Cyclotomic tower, $p$-adic parameter $T$ \\
+Metric $g(t)$ & Galois representation, Selmer group \\
+Monotone entropy $\mathcal{W}$ & Iwasawa invariants $\lambda,\mu$, $p$-adic $L$ \\
+Singularity, neck & Rank jump, non-trivial $\Sha$ \\
+Surgery & Kolyvagin derivative classes \\
+Geometrization & Bloch--Kato formula \\
+Poincare & BSD rank $=$ vanishing order \\
+\hline
+\end{tabular}
+\end{center}
+The dictionary holds as heuristics, it breaks on three points:
+(i) there is no PDE for BSD, (ii) rank 1 surgery is empty in rank 2,
+(iii) the category of motives is not rigorously constructed.
+
+\section{Test case: 389a1}
+$E : y^2+y = x^3+x^2-2x$, conductor 389, trivial torsion, rank 2,
+generators $P=(0,0)$, $Q=(1,0)$. Regulator $R_E \approx 0.15246$,
+period $\Omega_E \approx 4.9804$, Tamagawa product $=1$,
+conjectural $\#\Sha =1$, $L(E,1)=0$, $L'(E,1)=0$, $L''(E,1)\approx 1.5186$,
+so $L''(E,1)/2 \approx 0.7593 = \Omega_E \cdot R_E$.
+Numerical check, not a proof. The Heegner point is torsion,
+so Kolyvagin gives no information on finiteness of $\Sha$ in rank 2.
+
+\section{Rank 1 Euler systems}
+An Euler system is a norm-compatible family of cohomology classes.
+Kolyvagin (Heegner points) and Kato (Beilinson--Kato elements) give rank 1 systems.
+Kolyvagin's derivative produces a Kolyvagin system bounding the Selmer group.
+One vector suffices in rank 0 and 1.
+
+\section{Higher rank Euler systems}
+A rank $r$ system lives in $\wedge^r H^1$, not in $H^1$.
+Mazur and Rubin developed the theory of higher rank Kolyvagin and Stark systems.
+Burns and Sano extended it to more general rings, and Burns--Sakamoto--Sano proved
+the existence of a canonical higher Kolyvagin derivative. The machinery bounds the
+Selmer group by an $r \times r$ determinant. For $r=2$, this determinant must be the
+regulator. The machine exists, the explicit fuel is missing.
+
+\section{Generalized Kato classes: the candidate for rank 2}
+Darmon and Rotger construct generalized Kato classes
+$\kappa_p(E) \in \mathrm{Sel}(\mathbf{Q}, V_pE)$ for $E$ of positive even analytic rank,
+from diagonal cycles and triple products of Hida families.
+They conjecture: $\kappa_p(E) \neq 0$ iff $\dim_{\mathbf{Q}_p} \mathrm{Sel}(\mathbf{Q}, V_pE) = 2$.
+This is the rank 2 analogue of Kolyvagin's result.
+Castella and Hsieh proved the first cases when the auxiliary form $g$ has CM,
+giving a first construction of non-trivial Selmer classes in rank 2.
+Limits: the class does not appear directly in $p$-adic etale cohomology, but as a $p$-adic limit;
+the explicit reciprocity law requires $L(E, \mathrm{ad}^0(g), 1) \neq 0$;
+the passage to a full rank 2 Euler system, with norm relations in $\wedge^2$, remains open.
+For 389a1, the precise task is: choose ordinary $p$, e.g. $p=11$, choose weight 1 $g$ with
+$L(E, \mathrm{ad}^0(g),1) \neq 0$, compute $\kappa_p$ and test non-vanishing and compatibility.
+
+\section{Working conjecture and program}
+Working conjecture: there exists an arithmetic entropy, linked to the $p$-adic $L$-function and $\mu=0$,
+forcing the rank 2 arithmetic singularity to be of neck type, hence treatable by rank 2 surgery.
+Program in 4 steps: (1) formalize the dictionary, (2) test $\kappa_p$ on 389a1,
+(3) build the associated rank 2 Stark system, (4) deduce a bound on Selmer and finiteness of $\Sha$ in rank 2.
+Falsification tests: if $\kappa_p = 0$ for all admissible $g$ on 389a1, the program as stated is false;
+if $\mu \neq 0$ systematically, the entropy analogy is false.
+
+\section{What this paper does not prove}
+No proof of BSD. No complete construction of a rank 2 Euler system.
+No proof of finiteness of $\Sha$ for 389a1. This is a program note, not a result paper.
+
+
+\section{Lean formalization: basic rules and verification}
+We use Lean 4 / Mathlib at three levels, in this order.
+
+\textbf{Level 1: basic logical rules.} We prove in Lean the propositional and
+first-order rules: identity, modus ponens, contraposition, commutativity of
+$\land$, classical excluded middle. These lemmas are checked by the Lean kernel,
+without \texttt{sorry}. This is the trust base: if the file compiles, the rules
+are correct. See companion file \texttt{BSD\_Lean\_Formalization.lean}.
+
+\textbf{Level 2: formalization of definitions.} We formalize the program objects
+as definitions: elliptic curve as Weierstrass structure, $389a1$ as instance,
+algebraic and analytic rank as functions, weak BSD as equality, Selmer group as a type,
+rank $r$ Euler system as a type in $\wedge^r H^1$, generalized Kato class as an element
+of Selmer. At this stage, $L(E,s)$ and the Selmer group are interface axioms, to be
+replaced by Mathlib constructions.
+
+\textbf{Level 3: verification of the dictionary as correspondence.}
+We check that each line of the dictionary is well-typed: Perelman to BSD is not a proof,
+it is a correspondence of definitions. The falsification test in Lean is: if
+$\kappa_p = 0$ for all admissible $g$ on $389a1$, then the Darmon--Rotger axiom cannot
+be instantiated. No \texttt{sorry} must remain in the final version for the basic lemmas;
+BSD statements remain explicit conjectures, not theorems.
+
+\section*{Indicative bibliography}
+Perelman, The entropy formula for the Ricci flow (2002), Ricci flow with surgery (2003).
+Gross--Zagier (1986), Kolyvagin (1989).
+Darmon--Rotger, Elliptic curves of rank two and generalized Kato classes (2016).
+Castella--Hsieh, On the nonvanishing of generalized Kato classes (2022).
+Burns--Sano, On the theory of higher rank Euler, Kolyvagin and Stark systems (2019).
+Burns--Sakamoto--Sano, ibid. II (2018). Burns--Sakamoto--Sano, ibid. II (2018). Bullach--Burns, On Euler systems and Nekovar--Selmer complexes (2025).
+Lean 4, Mathlib. Companion file: BSD\_Lean\_Formalization.lean.
+\end{document}
