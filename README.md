@@ -1,3 +1,5 @@
+- Zenodo (v1.1): https://doi.org/10.5281/zenodo.24578630
+
 # BSD Perelman-style program (rank 2)
 
 **From Ricci Flow with Surgery to Higher Rank Euler Systems: A Perelman-style Program for BSD in Rank 2**
