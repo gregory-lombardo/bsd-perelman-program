@@ -1,3 +1,7 @@
+v1.2 / Zenodo v3 - DOI 10.5281/zenodo.24659309
+D=-8 exclu, seul D=-39 valide (genre)
+Kurihara en cours : 397 24 2 / 991 -53 2
+
 - Zenodo (v1.1): https://doi.org/10.5281/zenodo.24578630
 
 # BSD Perelman-style program (rank 2)
