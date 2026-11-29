@@ -1,0 +1,19 @@
+HORODATAGE / TIMESTAMP - v1.3 CORRIGEE
+Date : 29 novembre 2026
+Auteur : Gregory Lombardo
+DOI v1.0 : 10.5281/zenodo.24577591
+DOI v1.1 : 10.5281/zenodo.24578630
+DOI v1.2 / v3 : 10.5281/zenodo.24659309
+DOI v1.3 / v4 : a completer apres depot Zenodo New version
+
+Fichier ZIP v1.3 :
+BSD_Rank2_Program_Zenodo_v1.3_CORRIGE.zip
+SHA256 : 3f03ac60c89be83cbfb80ec12434f63271f3f15e779f9a5e515cd1155a15a481
+Taille : 9656 bytes
+
+Contenu : README_v1.3.md, CHANGELOG_v1.3.md, VERIFICATION_KURIHARA_v1.2_CORRIGEE.md (avec mises a jour exactes), Kurihara_389a1_p11.py, Resultats_L_corriges_v1.1.txt, Test_389a1_P11_G_v1.1.py, verif_389a1_tordues.py
+
+Ferme : Kurihara Check C (delta_397=1, delta_991=-8 mod 11) + D=-39 exact (1.2629 * 4.5535 * 5.5252 != 0)
+Correction : D=-8 exclu, seul D=-39 valide. Second_Facteur_D8.txt deprecie, non inclus.
+Aucune preuve de BSD. Numerique / SageCell uniquement.
+Ordre : Zenodo v1.3 -> GitHub -> OpenTimestamps. Ne pas modifier v1.0, v1.1, v1.2.
