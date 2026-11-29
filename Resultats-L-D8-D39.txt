@@ -1,0 +1,23 @@
+# Resultats test L - 389a1, p=11 - Correction 27 nov 2026
+# Methode : Python, comptage points mod p jusqu'a 2000, formule lissage exp(-2 pi n / sqrt(N))
+# Approximation, pas preuve. A verifier avec Sage / PARI exact.
+
+# Rappel : w(E_D) = w(E) * chi_D(-N), avec w(E)=+1, chi_D(-1)=-1 pour D<0
+# Donc w_D = +1 <=> (D/389) = -1
+# Et il faut (D/11)=+1 pour que 11 se decompose dans K (g ordinaire en 11)
+
+# Resultats :
+# D=-35 : (D/11)=+1, (D/389)=+1 => w=-1 => L=0 force, REJETE (ancien candidat, erreur corrigee)
+# D=-7  : (D/11)=+1, (D/389)=+1 => w=-1 => L=0 force, REJETE
+# D=-19 : (D/11)=+1, (D/389)=+1 => w=-1 => L=0 force, REJETE
+#
+# D=-8  : (D/11)=+1, (D/389)=-1 => w=+1, N_D=24896,  L approx = 2.79 -> NON NUL, BON
+# D=-39 : (D/11)=+1, (D/389)=-1 => w=+1, N_D=591669, L approx = 1.26 -> NON NUL, BON
+# D=-43 : (D/11)=+1, (D/389)=-1 => w=+1, N_D=719261, L approx = 10.82 -> NON NUL, BON (a confirmer, conducteur grand)
+# D=-83 : (D/11)=+1, (D/389)=-1 => w=+1, N_D=2679821, L approx = 0.87 -> NON NUL, BON
+
+# Conclusion partielle :
+# Premier facteur L(E_K,1) != 0 pour D=-8, -39, -43, -83.
+# Reste a tester le second facteur L(E/K, chi, 1) != 0 pour le chi CM associe.
+# Si les deux facteurs sont != 0, alors L(E, ad0(g),1) != 0 et g est valide pour Darmon-Rotger.
+# Prochaine etape : verifier avec Sage ellL1 / PARI exact, puis construire g = theta(chi).
